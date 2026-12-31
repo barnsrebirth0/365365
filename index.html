@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" class="intro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>365/365</title>
+<meta name="claude:search" content="A memecoin landing page for 365/365, a coin about being grateful to still be here and still trading on the last day of the year. Black and white, with a segmented-line day counter that ticks from 001 to 365 before the site opens. Visitors read a thank-you message, watch countdowns to midnight in the US, UK, EU and Africa, and copy the contract address.">
+<meta name="description" content="365 out of 365. Still here. Still trading. Still in the trenches. Thank you for this year. The next one is bigger.">
+<meta property="og:title" content="365/365">
+<meta property="og:description" content="365 out of 365. Still here. Still trading. Next year is bigger.">
+<meta property="og:image" content="assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/icon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<script src="config.js?v=3"></script>
+<style>
+  :root { --bg: #000; --ink: #fff; --dim: #8b8b8b; --line: #2c2c2c; }
+  * { box-sizing: border-box; min-width: 0; }
+  html, body { margin: 0; overflow-x: clip; }
+  html.intro, html.intro body { overflow: hidden; height: 100%; }
+  body { background: var(--bg); color: var(--ink); font: 400 16px/1.5 "Archivo", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  .seg { display: block; overflow: visible; }
+  .seg line { stroke: #fff; stroke-width: 5; stroke-linecap: butt; }
+  .seg line.off { opacity: .07; }
+</style>
+</head>
+<body>
+
+<style>
+  #intro { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; align-content: center; gap: 26px; background: #000; }
+  #intro.gone { opacity: 0; pointer-events: none; transition: opacity .8s; }
+  #digits { width: min(78vw, 640px); }
+  #ilabel { font: 700 clamp(13px, 1.6vw, 16px)/1 "Archivo", sans-serif; letter-spacing: .3em; text-transform: uppercase; color: var(--dim); min-height: 1em; }
+  #ilogo { position: absolute; width: min(74vw, 620px); opacity: 0; transform: scale(1.06); transition: opacity .6s, transform 1.2s cubic-bezier(.2,.8,.2,1); }
+  #ilogo.on { opacity: 1; transform: none; }
+  #istill { position: absolute; top: calc(50% + min(19vw, 160px)); font: 800 clamp(16px, 2.4vw, 24px)/1 "Archivo", sans-serif; font-stretch: 110%; letter-spacing: .34em; text-transform: uppercase; opacity: 0; transition: opacity .6s .5s; }
+  #istill.on { opacity: 1; }
+  #intro.showlogo #digits, #intro.showlogo #ilabel { opacity: 0; transition: opacity .3s; }
+  #skip { position: fixed; right: 16px; bottom: 16px; z-index: 45; height: 42px; padding: 0 16px; border: 1.5px solid var(--line); background: #000; color: #fff; font: 700 14px "Archivo", sans-serif; cursor: pointer; }
+  #skip[hidden] { display: none; }
+</style>
+<div id="intro" aria-hidden="true">
+  <svg id="digits" class="seg" viewBox="0 0 330 150"></svg>
+  <div id="ilabel">Day</div>
+  <img id="ilogo" src="assets/logo.png" alt="">
+</div>
+<button id="skip" type="button" hidden>Skip</button>
+
+<style>
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; }
+  .brand img { width: 40px; height: 40px; display: block; border: 1px solid var(--line); }
+  .icon { height: 42px; min-width: 42px; padding: 0 12px; display: grid; place-items: center; border: 1.5px solid var(--line); background: #000; color: #fff; text-decoration: none; }
+  .icon svg { width: 16px; height: 16px; }
+
+  main { min-height: 100vh; min-height: 100svh; max-width: 1240px; margin: 0 auto; padding: 78px 24px 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .logo { width: min(78vw, 560px, 33vh * 2.48); display: block; margin: 0 auto 4px; }
+  .sub { margin: 0 0 22px; font: 800 clamp(13px, 1.6vw, 16px)/1 "Archivo", sans-serif; font-stretch: 112%; letter-spacing: .34em; text-transform: uppercase; color: var(--dim); }
+  .msg { margin: 0 0 26px; font: 500 clamp(17px, min(1.9vw, 2.7vh), 21px)/1.5 "Archivo", sans-serif; color: #d6d6d6; max-width: 46ch; }
+  .clabel { margin: 0 0 10px; font: 700 12px/1 "Archivo", sans-serif; letter-spacing: .3em; text-transform: uppercase; color: var(--dim); }
+  .clocks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, 640px); margin: 0 auto 22px; border: 1.5px solid var(--line); }
+  .clocks div { padding: 12px 8px 11px; }
+  .clocks div + div { border-left: 1.5px solid var(--line); }
+  .clocks b { display: block; font: 900 clamp(22px, 3.4vh, 30px)/1 "Archivo", sans-serif; font-stretch: 75%; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+  .clocks span { display: block; margin-top: 6px; font: 600 12px/1.2 "Archivo", sans-serif; color: var(--dim); }
+  .ca { display: flex; width: min(100%, 520px); border: 1.5px solid var(--line); margin: 0 auto 10px; text-align: left; }
+  .ca code { flex: 1; padding: 12px 14px; font: 600 13px/1.35 ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
+  .ca button { border: 0; border-left: 1.5px solid var(--line); background: transparent; color: #fff; font: 800 14px "Archivo", sans-serif; padding: 0 16px; cursor: pointer; }
+  .acts { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border: 1.5px solid #fff; color: #fff; text-decoration: none; font: 800 16px/1 "Archivo", sans-serif; font-stretch: 95%; white-space: nowrap; }
+  .btn.hot { background: #fff; color: #000; }
+  .btn svg { width: 14px; height: 14px; }
+  .reveal main > * { animation: up .7s cubic-bezier(.2,.8,.2,1) both; }
+  .reveal main > :nth-child(2) { animation-delay: .1s; } .reveal main > :nth-child(3) { animation-delay: .18s; } .reveal main > :nth-child(4) { animation-delay: .24s; } .reveal main > :nth-child(5) { animation-delay: .3s; } .reveal main > :nth-child(6) { animation-delay: .36s; } .reveal main > :nth-child(7) { animation-delay: .42s; } .reveal main > :nth-child(8) { animation-delay: .48s; }
+  @keyframes up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #fff; color: #000; padding: 10px 16px; font-weight: 800; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 60; }
+  .toast.on { opacity: 1; }
+  @media (max-width: 700px) {
+    main { padding: 76px 18px 28px; justify-content: flex-start; }
+    .logo { width: min(92vw, 420px); margin-top: 10px; }
+    .sub { margin-bottom: 18px; letter-spacing: .26em; }
+    .msg { font-size: 16px; margin-bottom: 20px; }
+    .clocks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .clocks div:nth-child(3) { border-left: 0; }
+    .clocks div:nth-child(n+3) { border-top: 1.5px solid var(--line); }
+  }
+  @media (max-width: 700px) and (max-height: 720px) { .logo { width: min(74vw, 300px); margin-top: 0; } .sub { margin-bottom: 12px; } .msg { font-size: 14.5px; margin-bottom: 14px; } .clocks { margin-bottom: 14px; } .clocks div { padding: 8px 6px; } .clocks b { font-size: 20px; } }
+</style>
+<nav>
+  <a class="brand" href="#"><img src="assets/icon-192.png" alt="365/365"></a>
+  <a class="icon" id="xNav" href="#" target="_blank" rel="noopener" aria-label="On X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+</nav>
+<main>
+  <img class="logo" src="assets/logo.png" alt="365">
+  <p class="sub">Still here.</p>
+  <p class="msg">Before we run into 2027, we give thanks for the last 365. For every day we woke up, for the people who stayed, for every lesson the trenches taught us. 2027 is going to be bigger. But first, thank you.</p>
+  <p class="clabel">Till 2027</p>
+  <div class="clocks" id="clocks"></div>
+  <div class="ca"><code id="ca">Dropping soon</code><button id="copy" type="button">Copy</button></div>
+  <div class="acts">
+    <a class="btn hot" id="buy" href="#">Dropping soon</a>
+    <a class="btn" id="xFollow" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>Follow</span></a>
+  </div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+  const C = window.Y365 || {}, T = (C.TICKER || "365").toUpperCase();
+  const $ = (id) => document.getElementById(id);
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  /* links, CA */
+  if (C.X_URL) { $("xNav").href = C.X_URL; $("xFollow").href = C.X_URL; $("xFollow").querySelector("span").textContent = "Follow @" + C.X_URL.split("/").filter(Boolean).pop(); }
+  else { $("xNav").style.display = "none"; $("xFollow").style.display = "none"; }
+  if (C.CA) { $("ca").textContent = C.CA; const b = $("buy"); b.href = "https://pump.fun/coin/" + C.CA; b.target = "_blank"; b.rel = "noopener"; b.textContent = "Buy $" + T; }
+  else $("buy").addEventListener("click", (e) => e.preventDefault());
+  let tt; const toast = (m) => { const t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 1800); };
+  $("copy").addEventListener("click", async () => { if (!C.CA) return toast("CA drops soon"); try { await navigator.clipboard.writeText(C.CA); toast("CA copied"); } catch (e) { toast("Copy failed, select it instead"); } });
+
+  /* countdown to midnight in four places */
+  const ZONES = [["US", "New York", "America/New_York"], ["UK", "London", "Europe/London"], ["EU", "Paris", "Europe/Paris"], ["Africa", "Lagos", "Africa/Lagos"]];
+  function offset(tz, d) { const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(d).map((x) => [x.type, x.value])); return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second) - Math.floor(d / 1000) * 1000; }
+  const targets = ZONES.map(([, , tz]) => { try { return Date.UTC(2027, 0, 1) - offset(tz, new Date()); } catch (e) { return null; } });
+  $("clocks").innerHTML = ZONES.map(([r, c]) => `<div><b>--:--:--</b><span>${r}, ${c}</span></div>`).join("");
+  const cells = [...$("clocks").querySelectorAll("b")];
+  function tick() {
+    const now = Date.now();
+    targets.forEach((t, i) => { if (t == null) { cells[i].textContent = "--"; return; } const ms = t - now; if (ms <= 0) { cells[i].textContent = "2027"; return; } const h = Math.floor(ms / 3.6e6), m = Math.floor(ms / 6e4) % 60, x = Math.floor(ms / 1000) % 60; cells[i].textContent = [h, m, x].map((v) => String(v).padStart(2, "0")).join(":"); });
+    setTimeout(tick, 1000 - (Date.now() % 1000));
+  }
+  tick();
+
+  /* segmented day counter, in the logo's broken-line style */
+  const SEG = { a: [14, 8, 86, 8], b: [94, 14, 94, 66], c: [94, 84, 94, 136], d: [14, 142, 86, 142], e: [6, 84, 6, 136], f: [6, 14, 6, 66], g: [14, 75, 86, 75] };
+  const ON = ["abcdef", "bc", "abged", "abgcd", "fgbc", "afgcd", "afgedc", "abc", "abcdefg", "abfgcd"];
+  const svg = $("digits");
+  svg.innerHTML = [0, 1, 2].map((k) => `<g transform="translate(${k * 115 + 2},0) skewX(-8)">` + Object.entries(SEG).map(([n, p]) => `<line data-d="${k}" data-s="${n}" x1="${p[0]}" y1="${p[1]}" x2="${p[2]}" y2="${p[3]}"/>`).join("") + "</g>").join("");
+  const lines = [...svg.querySelectorAll("line")];
+  function show(n) { const s = String(n).padStart(3, "0"); lines.forEach((l) => { l.classList.toggle("off", !ON[+s[l.dataset.d]].includes(l.dataset.s)); }); }
+  show(0);
+
+  let skipped = false, done = false;
+  function endIntro() { if (done) return; done = true; $("intro").classList.add("gone"); $("skip").hidden = true; document.documentElement.classList.remove("intro"); document.body.classList.add("reveal"); setTimeout(() => { $("intro").style.display = "none"; }, 850); }
+  $("skip").addEventListener("click", () => { skipped = true; endIntro(); });
+  async function intro() {
+    $("skip").hidden = false; await wait(500);
+    let n = 0;
+    while (n < 350 && !skipped) { n = Math.min(350, n + (n < 10 ? 1 : 7)); show(n); $("ilabel").textContent = "Day " + n + " of 365"; await wait(n < 10 ? 45 : 16); }
+    for (n = 351; n <= 365 && !skipped; n++) { show(n); $("ilabel").textContent = "Day " + n + " of 365"; await wait(n < 360 ? 110 + (n - 350) * 20 : 360 + (n - 360) * 60); }
+    if (skipped) return;
+    await wait(350); $("intro").classList.add("showlogo"); await wait(200);
+    $("ilogo").classList.add("on"); await wait(1500);
+    endIntro();
+  }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) endIntro(); else intro();
+}
+</script>
+</body>
+</html>

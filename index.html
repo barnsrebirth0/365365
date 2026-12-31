@@ -59,9 +59,11 @@
   .icon svg { width: 16px; height: 16px; }
 
   main { min-height: 100vh; min-height: 100svh; max-width: 1240px; margin: 0 auto; padding: 78px 24px 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-  .logo { width: min(78vw, 560px, 33vh * 2.48); display: block; margin: 0 auto 4px; }
+  .logo { width: min(78vw, 540px, 30vh * 2.48); display: block; margin: 0 auto 4px; }
   .sub { margin: 0 0 22px; font: 800 clamp(13px, 1.6vw, 16px)/1 "Archivo", sans-serif; font-stretch: 112%; letter-spacing: .34em; text-transform: uppercase; color: var(--dim); }
-  .msg { margin: 0 0 26px; font: 500 clamp(17px, min(1.9vw, 2.7vh), 21px)/1.5 "Archivo", sans-serif; color: #d6d6d6; max-width: 46ch; }
+  .msg { margin: 0 0 20px; font: 500 clamp(17px, min(1.9vw, 2.7vh), 21px)/1.5 "Archivo", sans-serif; color: #d6d6d6; max-width: 46ch; }
+  .feed { display: inline-block; margin: -12px 0 24px; font: 700 14px/1 "Archivo", sans-serif; color: #fff; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #555; }
+  .feed:hover { text-decoration-color: #fff; }
   .clabel { margin: 0 0 10px; font: 700 12px/1 "Archivo", sans-serif; letter-spacing: .3em; text-transform: uppercase; color: var(--dim); }
   .clocks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, 640px); margin: 0 auto 22px; border: 1.5px solid var(--line); }
   .clocks div { padding: 12px 8px 11px; }
@@ -76,7 +78,7 @@
   .btn.hot { background: #fff; color: #000; }
   .btn svg { width: 14px; height: 14px; }
   .reveal main > * { animation: up .7s cubic-bezier(.2,.8,.2,1) both; }
-  .reveal main > :nth-child(2) { animation-delay: .1s; } .reveal main > :nth-child(3) { animation-delay: .18s; } .reveal main > :nth-child(4) { animation-delay: .24s; } .reveal main > :nth-child(5) { animation-delay: .3s; } .reveal main > :nth-child(6) { animation-delay: .36s; } .reveal main > :nth-child(7) { animation-delay: .42s; } .reveal main > :nth-child(8) { animation-delay: .48s; }
+  .reveal main > :nth-child(2) { animation-delay: .1s; } .reveal main > :nth-child(3) { animation-delay: .18s; } .reveal main > :nth-child(4) { animation-delay: .24s; } .reveal main > :nth-child(5) { animation-delay: .3s; } .reveal main > :nth-child(6) { animation-delay: .36s; } .reveal main > :nth-child(7) { animation-delay: .42s; } .reveal main > :nth-child(8) { animation-delay: .48s; } .reveal main > :nth-child(9) { animation-delay: .54s; }
   @keyframes up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
   .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #fff; color: #000; padding: 10px 16px; font-weight: 800; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 60; }
   .toast.on { opacity: 1; }
@@ -85,11 +87,12 @@
     .logo { width: min(92vw, 420px); margin-top: 10px; }
     .sub { margin-bottom: 18px; letter-spacing: .26em; }
     .msg { font-size: 16px; margin-bottom: 20px; }
+    .feed { margin: -8px 0 18px; }
     .clocks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .clocks div:nth-child(3) { border-left: 0; }
     .clocks div:nth-child(n+3) { border-top: 1.5px solid var(--line); }
   }
-  @media (max-width: 700px) and (max-height: 720px) { .logo { width: min(74vw, 300px); margin-top: 0; } .sub { margin-bottom: 12px; } .msg { font-size: 14.5px; margin-bottom: 14px; } .clocks { margin-bottom: 14px; } .clocks div { padding: 8px 6px; } .clocks b { font-size: 20px; } }
+  @media (max-width: 700px) and (max-height: 720px) { .logo { width: min(66vw, 250px); margin-top: 0; } .sub { margin-bottom: 12px; } .msg { font-size: 14.5px; margin-bottom: 14px; } .feed { margin: -6px 0 12px; font-size: 13px; } .btn { padding: 12px 13px; font-size: 14px; } .ca code { padding: 9px 12px; font-size: 12px; } .clocks { margin-bottom: 14px; } .clocks div { padding: 8px 6px; } .clocks b { font-size: 20px; } }
 </style>
 <nav>
   <a class="brand" href="#"><img src="assets/icon-192.png" alt="365/365"></a>
@@ -99,6 +102,7 @@
   <img class="logo" src="assets/logo.png" alt="365">
   <p class="sub">Still here.</p>
   <p class="msg">Before we run into 2027, we give thanks for the last 365. For every day we woke up, for the people who stayed, for every lesson the trenches taught us. 2027 is going to be bigger. But first, thank you.</p>
+  <a class="feed" href="https://x.com/search?q=365&amp;src=typed_query" target="_blank" rel="noopener">See everyone's 365 posts on X</a>
   <p class="clabel">Till 2027</p>
   <div class="clocks" id="clocks"></div>
   <div class="ca"><code id="ca">Dropping soon</code><button id="copy" type="button">Copy</button></div>
